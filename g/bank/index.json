@@ -92,6 +92,14 @@
 {
 "file": "b11.json",
 "prefix": "b11"
+},
+{
+"file": "d-2026-12-01.json",
+"prefix": "d:2026-12-01"
+},
+{
+"file": "b12.json",
+"prefix": "b12"
 }
 ]
 }
