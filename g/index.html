@@ -95,6 +95,11 @@ td small{color:var(--muted)}
 .wrong .tag{font-size:12px;color:var(--muted)}
 .wrong .you{color:var(--ng);font-size:14px}
 .wrong .ans{color:var(--ok);font-weight:700;font-size:14px}
+.wrong .chs{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.wrong .chs li{display:flex;gap:8px;align-items:baseline;font-size:14px;line-height:1.6;padding:6px 10px;border:1px solid var(--line);border-radius:8px}
+.wrong .chs li i{font-style:normal;font-size:11.5px;font-weight:700;min-width:3em;flex:none}
+.wrong .chs li.a{border-color:var(--ok);background:var(--ok-soft)}.wrong .chs li.a i{color:var(--ok)}
+.wrong .chs li.x{border-color:var(--ng);background:var(--ng-soft)}.wrong .chs li.x i{color:var(--ng)}
 .wrong .exp{font-size:14px;line-height:1.75;background:var(--accent-soft);border-radius:8px;padding:9px 11px;margin-top:3px}
 .wrong .exp b{color:var(--accent)}
 details{margin-top:12px}
@@ -553,8 +558,8 @@ async function result(id){
   const card=it=>{
     const v=res.ans[it.key], good=v===it.q.a;
     return `<div class="wrong"><span class="tag">${esc(it.label)}　${rname(it.q.r)}</span><span>${esc(it.q.q)}</span>
-    ${good?"":`<span class="you">あなたの答え：${v===null||v===undefined?"（空欄）":esc(it.q.c[v])}</span>`}
-    <span class="ans">正解：${esc(it.q.c[it.q.a])}</span>${it.q.e?`<span class="exp"><b>解説</b>　${esc(it.q.e)}</span>`:""}</div>`;
+    ${v===null||v===undefined?`<span class="you">あなたの答え：（空欄）</span>`:""}
+    <ul class="chs">${it.q.c.map((c,i)=>`<li class="${i===it.q.a?"a":i===v?"x":""}"><i>${i===it.q.a?"正解":i===v?"あなた":""}</i><span>${esc(c)}</span></li>`).join("")}</ul>${it.q.e?`<span class="exp"><b>解説</b>　${esc(it.q.e)}</span>`:""}</div>`;
   };
   if(res.wrong.length){h+=`<h2>まちがえた問題<span>${res.wrong.length}問</span></h2>`;res.wrong.forEach(k=>{if(byKey[k])h+=card(byKey[k])})}
   const right=items.filter(it=>!res.wrong.includes(it.key));
