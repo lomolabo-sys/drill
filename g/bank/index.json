@@ -284,6 +284,14 @@
 {
 "file": "b35.json",
 "prefix": "b35"
+},
+{
+"file": "d-2026-12-25.json",
+"prefix": "d:2026-12-25"
+},
+{
+"file": "b36.json",
+"prefix": "b36"
 }
 ]
 }
